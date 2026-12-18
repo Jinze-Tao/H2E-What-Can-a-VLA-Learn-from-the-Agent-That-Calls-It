@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>H2E · What Can a VLA Learn from the Agent That Calls It?</title>
+    <meta
+      name="description"
+      content="H2E transfers three navigation skills from REVERIE-CE to NavRAG-CE without further training and sets a new state of the art on both benchmarks. Watch the routes and explore the method."
+    />
+    <meta property="og:title" content="H2E · What Can a VLA Learn from the Agent That Calls It?" />
+    <meta
+      property="og:description"
+      content="H2E transfers goal reaching, stopping and recovery across benchmarks without further training. Two state-of-the-art results, zero planner tokens at test time."
+    />
+    <meta property="og:image" content="https://54tao.github.io/H2E/assets/home.webp" />
+    <meta name="theme-color" content="#f8faff" />
+    <link rel="icon" href="mark.svg?v=2" />
+    <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/home.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="method.css" />
+    <script src="assets/poses.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="method.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+      <symbol id="i-cup" viewBox="0 0 24 24">
+        <path d="M7 3h10v5c0 4-2 7-5 7s-5-3-5-7zM7 5H3c0 5 2 7 5 7m9-7h4c0 5-2 7-5 7M12 15v5m-5 1h10" />
+      </symbol>
+      <symbol id="i-paper" viewBox="0 0 24 24">
+        <path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4" />
+      </symbol>
+      <symbol id="i-cube" viewBox="0 0 24 24">
+        <path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5" />
+      </symbol>
+      <symbol id="i-git" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .85A11.4 11.4 0 0 0 8.38 23c.57.1.78-.24.78-.55v-2.13c-3.18.68-3.85-1.34-3.85-1.34-.52-1.32-1.26-1.67-1.26-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.17 1.75 1.17 1.02 1.75 2.68 1.25 3.34.96.1-.74.4-1.25.72-1.53-2.54-.29-5.21-1.27-5.21-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.45.12-3.03 0 0 .96-.31 3.14 1.17a10.8 10.8 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.24 2.74.12 3.03.74.8 1.18 1.82 1.18 3.07 0 4.38-2.67 5.35-5.22 5.63.41.35.78 1.06.78 2.14v3.13c0 .31.21.66.79.55A11.4 11.4 0 0 0 12 .85Z"
+        />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M6 4v16l14-8Z" fill="currentColor" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7" /></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24">
+        <path d="M4 9V4h5m6 0h5v5M4 15v5h5m11-5v5h-5" />
+      </symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24">
+        <rect x="9" y="9" width="12" height="12" rx="2" />
+        <path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1" />
+      </symbol>
+      <symbol id="i-orbit" viewBox="0 0 24 24">
+        <path d="M19 16c2-1 3-2.5 3-4 0-3-4-5-10-5S2 9 2 12s4 5 10 5h2m-3-3 3 3-3 3" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top"><img src="mark.svg" alt="" width="35" height="35" />H2E</a>
+        <nav aria-label="Page">
+          <a href="#player">Demos</a><a href="#method">Method</a><a href="#results">Results</a
+          ><a href="#citation">Citation</a>
+        </nav>
+        <a class="source" data-repo href="https://github.com/54Tao/H2E"
+          ><svg><use href="#i-git" /></svg> GitHub <svg><use href="#i-arrow" /></svg
+        ></a>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="wrap intro">
+          <div class="title">
+            <div class="opening">
+              <p class="kicker name">Harness-to-Executor</p>
+              <a class="award" href="#results"
+                ><svg><use href="#i-cup" /></svg>Dual SOTA</a
+              >
+            </div>
+            <h1>What Can a VLA <br />Learn from the<br /><em>Agent That Calls It?</em></h1>
+            <p class="subtitle">Task-Level Experience Distillation <br />for Embodied Navigation</p>
+            <div class="authors">
+              <span>Jinze Tao</span><span>Yuxiao Han</span><span>Kangkang Dong</span
+              ><span>Yancong Wei</span><span>Xiaojun Zhu</span
+              ><span>Bokui Chen</span><span>Houde Liu</span>
+            </div>
+            <div class="affil">
+              <img src="assets/tsinghua.svg" width="46" height="46" alt="" />
+              <div>
+                <strong>Tsinghua University</strong>
+                <span>Tsinghua Shenzhen International Graduate School</span>
+              </div>
+            </div>
+            <div class="actions">
+              <a
+                class="button fill"
+                href="https://arxiv.org/abs/2611.16246"
+                target="_blank"
+                rel="noopener"
+                ><svg><use href="#i-paper" /></svg>Paper</a
+              >
+              <a class="button" data-repo href="https://github.com/54Tao/H2E"
+                ><svg><use href="#i-git" /></svg>Code</a
+              >
+              <a
+                class="button"
+                data-model
+                href="https://github.com/54Tao/H2E/releases/download/v1.0.0/H2E-NavGPT3-8B.zip"
+                ><svg><use href="#i-cube" /></svg>Weights</a
+              >
+            </div>
+          </div>
+          <div class="art">
+            <div class="room">
+              <img
+                src="assets/home.webp"
+                width="1536"
+                height="1024"
+                fetchpriority="high"
+                alt="Concept illustration of a navigation robot crossing a sunlit room toward a blue armchair"
+              />
+              <svg aria-hidden="true" class="beam" viewBox="0 0 1536 1024">
+                <defs>
+                  <linearGradient id="vision">
+                    <stop stop-color="#456aff" stop-opacity=".65" />
+                    <stop offset="1" stop-color="#5fb1ff" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path class="scan" d="M306 754L710 616Q785 743 721 827Z" fill="url(#vision)" />
+                <path
+                  id="route"
+                  d="M345 796C459 811 510 722 637 728S841 803 990 749Q1031 734 1084 717"
+                  pathLength="1"
+                  fill="none"
+                  stroke="white"
+                  stroke-width="18"
+                  stroke-linecap="round"
+                />
+                <path class="traced" id="bluepath" pathLength="1" fill="none" />
+                <circle id="spark" r="16" fill="#2551ef" stroke="white" stroke-width="7" />
+                <ellipse
+                  cx="1084"
+                  cy="717"
+                  rx="45"
+                  ry="19"
+                  fill="#3759ff55"
+                  stroke="#fff"
+                  stroke-width="4"
+                />
+                <g class="pin" transform="translate(1084 708)">
+                  <path
+                    d="M0 0C-19-27-55-59-55-94a55 55 0 1 1 110 0C55-59 19-27 0 0Z"
+                    fill="#2452ed"
+                    stroke="white"
+                    stroke-width="7"
+                  />
+                  <circle cy="-94" r="19" fill="white" />
+                </g>
+              </svg>
+              <div class="task"><i></i>Find the blue armchair.</div>
+            </div>
+            <a class="watch" href="#player"
+              ><span
+                ><svg><use href="#i-play" /></svg></span
+              >Watch the navigation demos</a
+            >
+          </div>
+        </div>
+      </section>
+      <div class="wrap numbers">
+        <div>
+          <strong>50.6<span>%</span></strong>
+          <p>REVERIE-CE SR <span class="flag">SOTA</span></p>
+          <small>Up from 35.0% · +15.6 pp</small>
+        </div>
+        <div>
+          <strong>32.4<span>%</span></strong>
+          <p>NavRAG-CE SR <span class="flag">SOTA</span></p>
+          <small>Up from 21.3% · +11.1 pp</small>
+        </div>
+        <div>
+          <strong>3.7<span>×</span></strong>
+          <p>Faster than the teacher</p>
+          <small>423 s to 114 s · median per episode</small>
+        </div>
+        <div>
+          <strong>0</strong>
+          <p>Planner tokens at test time</p>
+          <small>The VLA navigates on its own</small>
+        </div>
+      </div>
+      <section class="wrap block" id="demo">
+        <div class="sectiontitle">
+          <div>
+            <p class="kicker">Navigation demos</p>
+            <h2>One instruction. <em>Two paths.</em></h2>
+          </div>
+          <p>
+            Watch the base VLA and H2E start from the same pose. Both navigate without a planner.
+            Success requires a stop within 3 m of the goal.
+          </p>
+        </div>
+        <div class="episode" id="player">
+          <div class="toolbar">
+            <div class="tabs" id="choices" role="group" aria-label="Episode">
+              <button data-case="reach" aria-pressed="true">Reach</button
+              ><button data-case="stop" aria-pressed="false">Stopping</button
+              ><button data-case="recover" aria-pressed="false">Recovery</button>
+            </div>
+            <span id="sceneID"></span>
+            <button id="stops" class="stopLink" aria-label="Show final camera views">
+              Final views
+            </button>
+            <button class="iconButton" id="expand" aria-label="Expand player" title="Expand player">
+              <svg><use href="#i-expand" /></svg>
+            </button>
+          </div>
+          <div class="original" aria-live="polite" aria-atomic="true">
+            <div class="promptlabel">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5" /></svg
+              >Prompt
+            </div>
+            <q id="instruction"></q>
+          </div>
+          <div class="viewRow">
+            <div class="world">
+              <div class="legend">
+                <span class="base">Base VLA</span><span class="ours">H2E</span
+                ><span class="goal">Goal</span>
+              </div>
+              <div
+                class="maquette"
+                id="maquette"
+                role="img"
+                aria-label="Recorded paths on the scene reconstruction"
+              >
+                <img id="mesh" alt="" draggable="false" src="assets/views/reach-6.webp" />
+                <svg id="chart" preserveAspectRatio="none" aria-hidden="true"></svg>
+              </div>
+              <div class="orbit">
+                <button id="prev" title="Rotate left" aria-label="Rotate left">‹</button
+                ><button id="overhead">
+                  <svg><use href="#i-orbit" /></svg><span>Top view</span></button
+                ><button id="next" title="Rotate right" aria-label="Rotate right">›</button>
+              </div>
+            </div>
+            <div class="cameras">
+              <div class="eye base" data-arm="base">
+                <video muted playsinline preload="none" aria-label="Base VLA camera"></video>
+                <div><span>Base VLA</span><output></output></div>
+                <button
+                  class="solo"
+                  aria-label="Focus Base VLA camera"
+                  aria-pressed="false"
+                  title="Enlarge camera"
+                >
+                  <svg><use href="#i-expand" /></svg>
+                </button>
+              </div>
+              <div class="eye ours" data-arm="ours">
+                <video muted playsinline preload="none" aria-label="H2E camera"></video>
+                <div><span>H2E</span><output></output></div>
+                <button
+                  class="solo"
+                  aria-label="Focus H2E camera"
+                  aria-pressed="false"
+                  title="Enlarge camera"
+                >
+                  <svg><use href="#i-expand" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="iconButton primary" id="play" aria-label="Play episode">
+              <svg><use href="#i-play" /></svg>
+            </button>
+            <button class="iconButton" id="reset" aria-label="Restart episode" title="Restart">
+              <svg><use href="#i-reset" /></svg>
+            </button>
+            <input
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0"
+              aria-label="Episode step"
+              id="seek"
+            />
+            <output id="counter"></output>
+            <button id="pace" aria-label="Playback speed">1×</button>
+          </div>
+          <div class="caption" aria-live="polite">
+            <strong id="task"></strong><span id="remark"></span>
+          </div>
+        </div>
+        <p class="fine">
+          Original prompts from REVERIE-CE val-unseen. Evaluation covers navigation and stopping only.
+          The camera follows recorded poses with interpolation between decisions. Distances are
+          geodesic.
+        </p>
+      </section>
+      <section id="method" class="method block">
+        <div class="wrap">
+          <p class="kicker">Method</p>
+          <h2>Train with an agent. <em>Navigate alone.</em></h2>
+          <p class="lead">
+            An LLM planner calls a frozen vision-language-action model, breaks a task into steps and
+            sometimes moves the robot itself. H2E turns their successful sessions into training examples
+            for the VLA.
+          </p>
+          <div class="methodSteps" role="group" aria-label="Explore the four steps">
+            <button type="button" aria-pressed="true"><i>01</i>Task-level labels</button>
+            <button type="button" aria-pressed="false"><i>02</i>Progress masking</button>
+            <button type="button" aria-pressed="false"><i>03</i>End labels</button>
+            <button type="button" aria-pressed="false"><i>04</i>Recovery training</button>
+          </div>
+          <div class="lesson" id="lesson">
+            <div class="lessonCopy" aria-live="polite">
+              <h3 id="principle"></h3>
+              <p id="rule"></p>
+              <p id="insight"></p>
+            </div>
+            <div id="experiment"></div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block" id="results">
+        <div class="sectiontitle">
+          <div>
+            <p class="kicker">Results</p>
+            <h2><span>Cross-benchmark</span> generalization.<br /><em>Two SOTA results.</em></h2>
+          </div>
+          <p>
+            H2E transfers all three skills from <span>REVERIE-CE</span> to <span>NavRAG-CE</span> without further training.
+            The VLA reaches more goals, stops more reliably and recovers more often from wrong turns.
+          </p>
+        </div>
+        <div class="duo">
+          <div>
+            <h3>REVERIE-CE <span>+3.1 pp</span></h3>
+            <small>3,189 episodes</small>
+            <div class="race"><span>Base VLA</span><i style="--w: 58.33%"></i><b>35.0%</b></div>
+            <div class="race"><span>D3D-VLP</span><i style="--w: 79.17%"></i><b>47.5%</b></div>
+            <div class="race"><span>H2E</span><i style="--w: 84.33%"></i><b>50.6%</b></div>
+          </div>
+          <div>
+            <h3>NavRAG-CE <span>+1.3 pp</span></h3>
+            <small>6,932 episodes</small>
+            <div class="race"><span>Base VLA</span><i style="--w: 35.5%"></i><b>21.3%</b></div>
+            <div class="race"><span>D3D-VLP</span><i style="--w: 51.83%"></i><b>31.1%</b></div>
+            <div class="race"><span>H2E</span><i style="--w: 54%"></i><b>32.4%</b></div>
+          </div>
+        </div>
+        <p class="fine">
+          Success rate gains in percentage points over
+          <a
+            href="https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_D3D-VLP_Dynamic_3D_Vision-Language-Planning_Model_for_Embodied_Grounding_and_Navigation_CVPR_2026_paper.pdf#page=7"
+            >D3D-VLP (Table 2)</a
+          >, the strongest published comparison in our paper. D3D-VLP uses monocular RGB-D.
+          On both benchmarks, H2E uses four RGB views with the 8B NavGPT backbone.
+        </p>
+        <div class="bench">
+          <h3>Explore the benchmarks</h3>
+          <div class="tabs" id="bench" role="group" aria-label="Experiment">
+            <button aria-pressed="true">REVERIE-CE</button
+            ><button aria-pressed="false">NavRAG-CE</button
+            ><button aria-pressed="false">Uni-NaVid</button>
+          </div>
+          <p id="scope"></p>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Method</th>
+                <th scope="col" id="barlabel">Success rate</th>
+                <th scope="col">SR ↑</th>
+                <th scope="col">OSR ↑</th>
+                <th scope="col">SPL ↑</th>
+                <th scope="col">NE ↓</th>
+              </tr>
+            </thead>
+            <tbody id="scores"></tbody>
+          </table>
+          <p class="fine">
+            SR, oracle success (OSR) and success weighted by path length (SPL) are percentages.
+            Navigation error (NE) is in metres.
+          </p>
+        </div>
+        <div class="teacher">
+          <div>
+            <p class="kicker">Teacher comparison</p>
+            <h3>From 70,000 planner tokens <em>to zero.</em></h3>
+            <p>
+              In a separate comparison on 100 held-out episodes, the VLA trained on 63 successful
+              sessions achieves 57% success. Its teacher achieves 53%. The median episode takes 114
+              seconds with H2E.
+            </p>
+          </div>
+          <div class="timing">
+            <div><span>LLM agent</span><b>423 s</b></div>
+            <i></i>
+            <div><span>Base VLA</span><b>196 s</b></div>
+            <i></i>
+            <div><span>H2E</span><b>114 s</b></div>
+            <i></i>
+          </div>
+        </div>
+      </section>
+      <section class="cite block" id="citation">
+        <div class="wrap">
+          <div class="citehead">
+            <h2>Citation</h2>
+            <button class="button" id="copy">
+              <svg><use href="#i-copy" /></svg><span>Copy BibTeX</span>
+            </button>
+          </div>
+          <pre><code id="bib">@misc{tao2026h2e,
+  title = {What Can a {VLA} Learn from the Agent That Calls It?
+           Task-Level Experience Distillation for Embodied Navigation},
+  author = {Jinze Tao and Yuxiao Han and Kangkang Dong and Yancong Wei
+            and Xiaojun Zhu and Bokui Chen and Houde Liu},
+  year = {2026},
+  eprint = {2611.16246},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2611.16246}
+}</code></pre>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a href="#top" class="brand"><img src="mark.svg" alt="" width="30" height="30" />H2E</a>
+        <p>
+          Scene visualizations use
+          <a href="https://kaldir.vc.in.tum.de/matterport/MP_TOS.pdf">Matterport3D</a> for academic
+          research. The opening artwork illustrates the task.
+        </p>
+        <a class="back" href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
