@@ -1,0 +1,30 @@
+Harness-to-Executor (H2E)
+Copyright 2026 The H2E Authors
+
+The Apache License in LICENSE applies to the H2E source code. It does not
+cover the paper, artwork, third-party fonts, dataset-derived visualizations,
+model checkpoints or external dependencies.
+
+The training and evaluation adapters interface with the NavGPT-3 simulator
+harness, Copyright 2026 The NavGPT-3 Authors. The upstream project is at
+https://github.com/metacognitionai/NavGPT-3 and carries its own notices.
+H2E supplies the session conversion, training and two-step stopping logic,
+and a camera factory for the Habitat interface.
+
+The downloadable model updates are provided separately with their own
+AGPL-3.0 license, change description and upstream notices.
+
+The research scene views and path visualizations are derived from Matterport3D.
+Academic use is governed by the Matterport3D Terms of Use.
+https://kaldir.vc.in.tum.de/matterport/MP_TOS.pdf
+https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data
+These visualizations show selected evaluation episodes. The introductory
+illustration was generated with AI and does not depict a benchmark rollout.
+
+The Tsinghua University emblem identifies the authors' affiliation.
+It belongs to Tsinghua University and is excluded from the code license.
+Source: https://commons.wikimedia.org/wiki/File:Tsinghua_University_Logo.svg
+Visual identity: https://vi.tsinghua.edu.cn/gk/xxbz/xh.htm
+
+DM Sans and Newsreader are distributed under the SIL Open Font License.
+See docs/assets/fonts/dm-sans-LICENSE.txt and newsreader-LICENSE.txt.

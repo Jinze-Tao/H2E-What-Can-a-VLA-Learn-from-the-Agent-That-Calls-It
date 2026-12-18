@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "h2e-navigation"
+version = "1.0.0"
+description = "Task-level experience distillation for embodied navigation"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+model = ["torch>=2.6", "transformers==5.18.0", "peft==0.21.2", "accelerate", "safetensors", "torchvision", "opencv-python-headless", "pillow", "requests", "psutil"]
+frames = ["pillow", "imageio", "imageio-ffmpeg", "numpy-quaternion"]
+
+[tool.setuptools]
+packages = ["h2e"]
+
+[tool.ruff]
+line-length = 100
