@@ -323,64 +323,113 @@ h1 em {
   position: absolute;
   inset: 0;
   overflow: visible;
+  pointer-events: none;
 }
-#route {
-  stroke: #fff;
-  stroke-width: 19;
-}
-.beam .traced {
-  stroke: #2655ff;
-  stroke-width: 11;
-  stroke-dasharray: 1;
+.traced {
+  stroke: #3780ff;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 10px #2551ef70);
+  stroke-dasharray: 0.12 1;
+  stroke-width: 9;
+  filter: drop-shadow(0 0 9px #32e9ff);
 }
-.scan {
-  transform-origin: 306px 754px;
-  animation: scan 5.3s ease-in-out infinite;
+#spark {
+  filter: drop-shadow(0 0 13px #009dff);
 }
-.pin {
-  animation: bob 2.8s ease-in-out infinite;
-  filter: drop-shadow(0 8px 11px #133cbd55);
+.arrival {
+  animation: radiate 2.3s ease-out infinite;
 }
-@keyframes bob {
-  50% {
-    translate: 0 -14px;
+.arrival.echo {
+  animation-delay: -1.15s;
+}
+@keyframes radiate {
+  from {
+    transform: scale(0.62);
+    opacity: 0.98;
+  }
+  to {
+    transform: scale(2.55);
+    opacity: 0;
   }
 }
-@keyframes scan {
+.gleam {
+  transform-origin: 0 0;
+  animation: gleam 3.1s ease-in-out infinite;
+}
+.second {
+  animation-delay: -1.1s;
+}
+.third {
+  animation-delay: -2s;
+}
+@keyframes gleam {
   0%,
+  70%,
   100% {
-    rotate: 5deg;
-    opacity: 0.3;
+    transform: scale(0.18);
+    opacity: 0.05;
   }
-  50% {
-    rotate: -12deg;
-    opacity: 0.8;
+  85% {
+    transform: scale(0.9);
+    opacity: 0.94;
   }
 }
-.task {
+.task,
+.role {
   position: absolute;
-  left: 7%;
-  top: 5%;
-  background: #fffffffa;
-  border: 1px solid #e8ecf5;
-  border-radius: 12px 12px 12px 2px;
-  box-shadow: 0 6px 30px #25396320;
+  font-size: clamp(12px, 1vw, 15px);
+  font-weight: 660;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 16px;
-  font-size: clamp(13px, 1.05vw, 16px);
-  font-weight: 600;
-  letter-spacing: -0.018em;
+  gap: 0.62em;
+  white-space: nowrap;
+  padding: 0.64em 0.96em;
+  border-radius: 1.2em;
+  border: 1px solid #ffffffc7;
+  box-shadow: 0 5px 17px #0b286a26;
 }
-.task i {
-  box-shadow: 0 0 0 4px #e1ebff;
-  width: 8px;
-  height: 8px;
-  border-radius: 100%;
+.task {
+  top: 4%;
+  right: 2%;
+  background: #fffffff5;
+  border-radius: 1em 1em 0.16em 1em;
+}
+.task i,
+.role i {
+  display: block;
+  width: 0.56em;
+  height: 0.56em;
+  border-radius: 50%;
+  background: #ff9e14;
+  box-shadow: 0 0 0 0.22em #fff1d9;
+}
+.mentor {
+  top: 54.8%;
+  left: 12%;
+  color: #fff;
+  background: #11265ced;
+}
+.mentor i {
+  background: #7bfaff;
+  box-shadow:
+    0 0 0 0.22em #65def82b,
+    0 0 9px #68e2ff;
+}
+.learner {
+  right: 11%;
+  top: 78.5%;
+  background: #fffffff5;
+  color: #153ab4;
+}
+.learner i {
   background: var(--blue);
+  box-shadow: 0 0 0 0.22em #dee7ff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .beam {
+    display: none;
+  }
 }
 .watch {
   gap: 12px;
@@ -782,6 +831,17 @@ h3 {
 }
 #scope {
   margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+#scope strong,
+.numbers small b {
+  color: #1c48db;
+  font-weight: 670;
+  white-space: nowrap;
 }
 table {
   width: 100%;
@@ -1184,16 +1244,16 @@ footer p a {
     margin-top: 35px;
     width: 104%;
   }
-  .task {
-    font-size: 11px;
-    left: 4%;
-    top: 1%;
-    padding: 7px 10px;
-    gap: 7px;
+  .task,
+  .role {
+    font-size: clamp(10px, 2.7vw, 13px);
+    padding: 0.52em 0.79em;
   }
-  .task i {
-    width: 6px;
-    height: 6px;
+  .mentor {
+    left: 8.2%;
+  }
+  .learner {
+    right: 6%;
   }
   .numbers strong {
     font-size: 34px;
@@ -1521,6 +1581,23 @@ footer p a {
   letter-spacing: 0;
   font-weight: 620;
   background: #dfe8ff;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.38em;
+  white-space: nowrap;
+}
+.duo h3 i {
+  font-style: normal;
+  font-size: 0.83em;
+  font-weight: 550;
+}
+@media (max-width: 380px) {
+  .duo h3 span {
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+    gap: 2px;
+  }
 }
 .duo small {
   color: var(--muted);

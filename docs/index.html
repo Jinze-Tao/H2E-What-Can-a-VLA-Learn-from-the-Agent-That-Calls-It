@@ -13,21 +13,23 @@
       property="og:description"
       content="H2E transfers goal reaching, stopping and recovery across benchmarks without further training. Two state-of-the-art results, zero planner tokens at test time."
     />
-    <meta property="og:image" content="https://54tao.github.io/H2E/assets/home.webp" />
+    <meta property="og:image" content="https://54tao.github.io/H2E/assets/agent-student.webp" />
     <meta name="theme-color" content="#f8faff" />
     <link rel="icon" href="mark.svg?v=2" />
     <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/home.webp" as="image" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="preload" href="assets/agent-student.webp" as="image" />
+    <link rel="stylesheet" href="style.css?v=mentor" />
     <link rel="stylesheet" href="method.css" />
     <script src="assets/poses.js" defer></script>
-    <script src="app.js" defer></script>
+    <script src="app.js?v=mentor" defer></script>
     <script src="method.js" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
       <symbol id="i-cup" viewBox="0 0 24 24">
-        <path d="M7 3h10v5c0 4-2 7-5 7s-5-3-5-7zM7 5H3c0 5 2 7 5 7m9-7h4c0 5-2 7-5 7M12 15v5m-5 1h10" />
+        <path
+          d="M7 3h10v5c0 4-2 7-5 7s-5-3-5-7zM7 5H3c0 5 2 7 5 7m9-7h4c0 5-2 7-5 7M12 15v5m-5 1h10"
+        />
       </symbol>
       <symbol id="i-paper" viewBox="0 0 24 24">
         <path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4" />
@@ -46,7 +48,9 @@
       <symbol id="i-play" viewBox="0 0 24 24">
         <path d="M6 4v16l14-8Z" fill="currentColor" stroke-linejoin="round" />
       </symbol>
-      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" /></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <path d="M8 5v14m8-14v14" stroke-width="4" />
+      </symbol>
       <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7" /></symbol>
       <symbol id="i-expand" viewBox="0 0 24 24">
         <path d="M4 9V4h5m6 0h5v5M4 15v5h5m11-5v5h-5" />
@@ -86,8 +90,8 @@
             <p class="subtitle">Task-Level Experience Distillation <br />for Embodied Navigation</p>
             <div class="authors">
               <span>Jinze Tao</span><span>Yuxiao Han</span><span>Kangkang Dong</span
-              ><span>Yancong Wei</span><span>Xiaojun Zhu</span
-              ><span>Bokui Chen</span><span>Houde Liu</span>
+              ><span>Yancong Wei</span><span>Xiaojun Zhu</span><span>Bokui Chen</span
+              ><span>Houde Liu</span>
             </div>
             <div class="affil">
               <img src="assets/tsinghua.svg" width="46" height="46" alt="" />
@@ -118,51 +122,55 @@
           <div class="art">
             <div class="room">
               <img
-                src="assets/home.webp"
+                src="assets/agent-student.webp"
                 width="1536"
                 height="1024"
                 fetchpriority="high"
-                alt="Concept illustration of a navigation robot crossing a sunlit room toward a blue armchair"
+                alt="A blue agent teacher and a white VLA student in a graduation cap, following a luminous path toward a blue armchair."
               />
               <svg aria-hidden="true" class="beam" viewBox="0 0 1536 1024">
                 <defs>
-                  <linearGradient id="vision">
-                    <stop stop-color="#456aff" stop-opacity=".65" />
-                    <stop offset="1" stop-color="#5fb1ff" stop-opacity="0" />
-                  </linearGradient>
+                  <clipPath id="floor">
+                    <path d="M0 622H612Q584 740 595 927H0ZM1106 487H1508V771H1114Z" />
+                  </clipPath>
+                  <path id="glint" d="M0-48Q4-5 42 0Q4 5 0 48Q-4 5-42 0Q-4-5 0-48" />
                 </defs>
-                <path class="scan" d="M306 754L710 616Q785 743 721 827Z" fill="url(#vision)" />
-                <path
-                  id="route"
-                  d="M345 796C459 811 510 722 637 728S841 803 990 749Q1031 734 1084 717"
-                  pathLength="1"
-                  fill="none"
-                  stroke="white"
-                  stroke-width="18"
-                  stroke-linecap="round"
-                />
-                <path class="traced" id="bluepath" pathLength="1" fill="none" />
-                <circle id="spark" r="16" fill="#2551ef" stroke="white" stroke-width="7" />
-                <ellipse
-                  cx="1084"
-                  cy="717"
-                  rx="45"
-                  ry="19"
-                  fill="#3759ff55"
-                  stroke="#fff"
-                  stroke-width="4"
-                />
-                <g class="pin" transform="translate(1084 708)">
+                <g clip-path="url(#floor)">
                   <path
-                    d="M0 0C-19-27-55-59-55-94a55 55 0 1 1 110 0C55-59 19-27 0 0Z"
-                    fill="#2452ed"
-                    stroke="white"
-                    stroke-width="7"
+                    id="route"
+                    fill="none"
+                    d="M661 855C414 842 170 808 168 763S475 709 675 702L1082 702C1280 674 1409 649 1388 612Q1378 587 1285 562"
                   />
-                  <circle cy="-94" r="19" fill="white" />
+                  <path class="traced" id="bluepath" pathLength="1" fill="none" />
+                  <circle id="spark" r="15" fill="#2248ff" stroke="white" stroke-width="6" />
+                </g>
+                <g transform="translate(1285 563)">
+                  <ellipse
+                    class="arrival"
+                    rx="37"
+                    ry="7"
+                    stroke="#ffbf3c"
+                    stroke-width="6"
+                    fill="none"
+                  />
+                  <ellipse
+                    class="arrival echo"
+                    rx="37"
+                    ry="7"
+                    stroke="white"
+                    stroke-width="4"
+                    fill="none"
+                  />
+                </g>
+                <g fill="#fffce3">
+                  <g transform="translate(495 108)"><use href="#glint" class="gleam" /></g>
+                  <g transform="translate(853 165)"><use href="#glint" class="gleam second" /></g>
+                  <g transform="translate(555 605)"><use href="#glint" class="gleam third" /></g>
                 </g>
               </svg>
               <div class="task"><i></i>Find the blue armchair.</div>
+              <span class="role mentor"><i></i>Agent teacher</span>
+              <span class="role learner"><i></i>VLA student</span>
             </div>
             <a class="watch" href="#player"
               ><span
@@ -176,12 +184,12 @@
         <div>
           <strong>50.6<span>%</span></strong>
           <p>REVERIE-CE SR <span class="flag">SOTA</span></p>
-          <small>Up from 35.0% · +15.6 pp</small>
+          <small>Base VLA 35.0% · <b>+15.6 pp</b></small>
         </div>
         <div>
           <strong>32.4<span>%</span></strong>
           <p>NavRAG-CE SR <span class="flag">SOTA</span></p>
-          <small>Up from 21.3% · +11.1 pp</small>
+          <small>Base VLA 21.3% · <b>+11.1 pp</b></small>
         </div>
         <div>
           <strong>3.7<span>×</span></strong>
@@ -301,9 +309,9 @@
           </div>
         </div>
         <p class="fine">
-          Original prompts from REVERIE-CE val-unseen. Evaluation covers navigation and stopping only.
-          The camera follows recorded poses with interpolation between decisions. Distances are
-          geodesic.
+          Original prompts from REVERIE-CE val-unseen. Evaluation covers navigation and stopping
+          only. The camera follows recorded poses with interpolation between decisions. Distances
+          are geodesic.
         </p>
       </section>
       <section id="method" class="method block">
@@ -312,8 +320,8 @@
           <h2>Train with an agent. <em>Navigate alone.</em></h2>
           <p class="lead">
             An LLM planner calls a frozen vision-language-action model, breaks a task into steps and
-            sometimes moves the robot itself. H2E turns their successful sessions into training examples
-            for the VLA.
+            sometimes moves the robot itself. H2E turns their successful sessions into training
+            examples for the VLA.
           </p>
           <div class="methodSteps" role="group" aria-label="Explore the four steps">
             <button type="button" aria-pressed="true"><i>01</i>Task-level labels</button>
@@ -338,20 +346,25 @@
             <h2><span>Cross-benchmark</span> generalization.<br /><em>Two SOTA results.</em></h2>
           </div>
           <p>
-            H2E transfers all three skills from <span>REVERIE-CE</span> to <span>NavRAG-CE</span> without further training.
-            The VLA reaches more goals, stops more reliably and recovers more often from wrong turns.
+            H2E transfers all three skills from <span>REVERIE-CE</span> to
+            <span>NavRAG-CE</span> without further training. The VLA reaches more goals, stops more
+            reliably and recovers more often from wrong turns.
           </p>
         </div>
         <div class="duo">
           <div>
-            <h3>REVERIE-CE <span>+3.1 pp</span></h3>
+            <h3>
+              REVERIE-CE <span>+15.6 pp <i>vs Base VLA</i></span>
+            </h3>
             <small>3,189 episodes</small>
             <div class="race"><span>Base VLA</span><i style="--w: 58.33%"></i><b>35.0%</b></div>
             <div class="race"><span>D3D-VLP</span><i style="--w: 79.17%"></i><b>47.5%</b></div>
             <div class="race"><span>H2E</span><i style="--w: 84.33%"></i><b>50.6%</b></div>
           </div>
           <div>
-            <h3>NavRAG-CE <span>+1.3 pp</span></h3>
+            <h3>
+              NavRAG-CE <span>+11.1 pp <i>vs Base VLA</i></span>
+            </h3>
             <small>6,932 episodes</small>
             <div class="race"><span>Base VLA</span><i style="--w: 35.5%"></i><b>21.3%</b></div>
             <div class="race"><span>D3D-VLP</span><i style="--w: 51.83%"></i><b>31.1%</b></div>
@@ -359,12 +372,13 @@
           </div>
         </div>
         <p class="fine">
-          Success rate gains in percentage points over
+          Gains are success rate differences in percentage points (pp) over the Base VLA.
           <a
             href="https://openaccess.thecvf.com/content/CVPR2026/papers/Wang_D3D-VLP_Dynamic_3D_Vision-Language-Planning_Model_for_Embodied_Grounding_and_Navigation_CVPR_2026_paper.pdf#page=7"
             >D3D-VLP (Table 2)</a
-          >, the strongest published comparison in our paper. D3D-VLP uses monocular RGB-D.
-          On both benchmarks, H2E uses four RGB views with the 8B NavGPT backbone.
+          >
+          uses monocular RGB-D. On both benchmarks, H2E uses four RGB views with the 8B NavGPT
+          backbone.
         </p>
         <div class="bench">
           <h3>Explore the benchmarks</h3>
@@ -373,7 +387,7 @@
             ><button aria-pressed="false">NavRAG-CE</button
             ><button aria-pressed="false">Uni-NaVid</button>
           </div>
-          <p id="scope"></p>
+          <p id="scope" aria-live="polite"></p>
           <table>
             <thead>
               <tr>
@@ -397,9 +411,9 @@
             <p class="kicker">Teacher comparison</p>
             <h3>From 70,000 planner tokens <em>to zero.</em></h3>
             <p>
-              In a separate comparison on 100 held-out episodes, the VLA trained on 63 successful
-              sessions achieves 57% success. Its teacher achieves 53%. The median episode takes 114
-              seconds with H2E.
+              In a separate test on 100 held-out episodes, H2E trained on 63 successful sessions
+              achieves 57% success, up 19 pp from the Base VLA (38%). The teacher achieves 53%. H2E
+              cuts median episode time from the teacher’s 423 seconds to 114 seconds.
             </p>
           </div>
           <div class="timing">

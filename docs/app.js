@@ -10,27 +10,32 @@ if (local) {
 function select(buttons, target) {
   buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === target)));
 }
+// Keep the moving light on the floor, occluded by the student's chassis.
 const path = $("#route"),
   light = $("#bluepath"),
   spark = $("#spark");
 light.setAttribute("d", path.getAttribute("d"));
 const distance = path.getTotalLength();
+let heroFrame = 0;
 function trace(time) {
-  const x = reduced ? 1 : Math.min((time % 5600) / 3450, 1);
-  const f = 0.5 - 0.5 * Math.cos(Math.PI * x);
+  const f = Math.min((time % 4600) / 3690, 1);
   const p = path.getPointAtLength(f * distance);
   spark.setAttribute("cx", p.x);
   spark.setAttribute("cy", p.y);
-  light.style.strokeDashoffset = 1 - f;
-  if (!reduced && heroVisible) requestAnimationFrame(trace);
+  light.style.strokeDashoffset = 0.12 - f;
+  heroFrame = requestAnimationFrame(trace);
 }
-let heroVisible = false;
-new IntersectionObserver((entries) => {
-  if (entries[0].isIntersecting && !heroVisible) {
-    heroVisible = true;
-    requestAnimationFrame(trace);
-  } else if (!entries[0].isIntersecting) heroVisible = false;
-}).observe($(".hero"));
+const heroMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let inView = false;
+function updateHero() {
+  cancelAnimationFrame(heroFrame);
+  if (inView && !heroMotion.matches) heroFrame = requestAnimationFrame(trace);
+}
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  updateHero();
+}).observe($(".room"));
+heroMotion.addEventListener("change", updateHero);
 const prompts = {
   reach: [
     "Straighten the picture on the wall by the patio door in the mudroom",
@@ -207,7 +212,8 @@ function render(t) {
   seek.style.setProperty("--pos", (100 * step) / finalStep + "%");
   $("#counter").textContent = "Step " + (Math.floor(step + 0.0001) + 1) + " / " + (finalStep + 1);
   all(".eye output").forEach((el, i) => {
-    el.textContent = step >= last[i] - 0.03 ? "Stop · " + details[scene][i + 2].toFixed(2) + " m" : "";
+    el.textContent =
+      step >= last[i] - 0.03 ? "Stop · " + details[scene][i + 2].toFixed(2) + " m" : "";
   });
   player.classList.toggle("arrived", step >= last[1] - 0.02);
   draw();
@@ -215,7 +221,10 @@ function render(t) {
 function setIcon() {
   const finished = step >= finalStep;
   $("#stops").textContent = finished ? "Replay" : "Final views";
-  $("#stops").setAttribute("aria-label", finished ? "Replay both paths" : "Show final camera views");
+  $("#stops").setAttribute(
+    "aria-label",
+    finished ? "Replay both paths" : "Show final camera views",
+  );
   play.setAttribute(
     "aria-label",
     moving ? "Pause episode" : finished ? "Replay episode" : "Play episode",
@@ -437,6 +446,10 @@ function result(n) {
   select(sets, sets[n]);
   const [scope, rows] = experiments[n];
   $("#scope").textContent = scope;
+  const gain = document.createElement("strong");
+  const srGain = (rows[rows.length - 1][0] - rows[0][0]).toFixed(1);
+  gain.textContent = "SR +" + srGain + " pp vs " + (n === 2 ? "base Uni-NaVid" : "Base VLA");
+  $("#scope").append(gain);
   const labels =
     rows.length === 2
       ? ["Uni-NaVid", "+ H2E"]
@@ -481,7 +494,8 @@ addEventListener(
     let current = navLinks
       .filter((a) => $(a.hash).getBoundingClientRect().top < innerHeight * 0.4)
       .at(-1);
-    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 5) current = navLinks.at(-1);
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 5)
+      current = navLinks.at(-1);
     navLinks.forEach((a) => a.classList.toggle("active", a === current));
   },
   { passive: true },
