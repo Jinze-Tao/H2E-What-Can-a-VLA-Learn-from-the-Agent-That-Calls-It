@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {"name": "recovery", "files": ["corrections.jsonl"], "weight": 0.30, "unit": "state"},
+    {"name": "original", "files": ["sessions.jsonl"], "weight": 0.30},
+    {"name": "dart", "files": ["dart.jsonl"], "weight": 0.25},
+    {"name": "r2r", "files": ["r2r.jsonl"], "weight": 0.15}
+  ]
+}
