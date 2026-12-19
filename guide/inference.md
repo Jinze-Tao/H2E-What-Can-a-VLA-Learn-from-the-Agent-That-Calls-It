@@ -2,7 +2,7 @@
 
 ## Weight bundle
 
-[Download H2E-NavGPT3-8B.zip](https://github.com/54Tao/H2E/releases/download/v1.0.0/H2E-NavGPT3-8B.zip). Verify the archive before extraction.
+[Download H2E-NavGPT3-8B.zip](https://github.com/Jinze-Tao/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/releases/download/v1.0.0/H2E-NavGPT3-8B.zip). Verify the archive before extraction.
 
 ```bash
 echo "e51d79055c2cc1f6038ccef8c11a29c40efdabbdd6a0f278665ecd268528d42c  H2E-NavGPT3-8B.zip" | shasum -a 256 -c -
