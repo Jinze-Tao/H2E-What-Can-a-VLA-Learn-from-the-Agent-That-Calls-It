@@ -3,22 +3,84 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>H2E · What Can a VLA Learn from the Agent That Calls It?</title>
-    <meta
-      name="description"
-      content="H2E transfers three navigation skills from REVERIE-CE to NavRAG-CE without further training and sets a new state of the art on both benchmarks. Watch the routes and explore the method."
-    />
-    <meta property="og:title" content="H2E · What Can a VLA Learn from the Agent That Calls It?" />
-    <meta
-      property="og:description"
-      content="H2E transfers goal reaching, stopping and recovery across benchmarks without further training. Two state-of-the-art results, zero planner tokens at test time."
-    />
-    <meta property="og:image" content="https://54tao.github.io/H2E/assets/agent-student.webp" />
+    <title>H2E: What Can a VLA Learn from the Agent That Calls It?</title>
+    <link rel="canonical" href="https://jinze-tao.github.io/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/" />
+    <meta name="description" content="Official project page for H2E by Jinze Tao and collaborators at Tsinghua University. Explore embodied navigation demos, code, model weights and the paper." />
+    <meta name="author" content="Jinze Tao, Yuxiao Han, Kangkang Dong, Yancong Wei, Xiaojun Zhu, Bokui Chen, Houde Liu" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="H2E · Harness-to-Executor" />
+    <meta property="og:title" content="H2E: What Can a VLA Learn from the Agent That Calls It?" />
+    <meta property="og:url" content="https://jinze-tao.github.io/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/" />
+    <meta property="og:description" content="Official project page for H2E by Jinze Tao and collaborators at Tsinghua University. Explore embodied navigation demos, code, model weights and the paper." />
+    <meta property="og:image" content="https://jinze-tao.github.io/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/assets/agent-student.webp" />
+    <meta property="og:image:width" content="1536" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="H2E agent teacher and VLA student navigating toward a blue armchair" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="H2E: What Can a VLA Learn from the Agent That Calls It?" />
+    <meta name="twitter:description" content="Official project page for H2E by Jinze Tao and collaborators at Tsinghua University. Explore embodied navigation demos, code, model weights and the paper." />
+    <meta name="twitter:image" content="https://jinze-tao.github.io/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/assets/agent-student.webp" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": "https://jinze-tao.github.io/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/#webpage",
+        "name": "H2E: What Can a VLA Learn from the Agent That Calls It?",
+        "url": "https://jinze-tao.github.io/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/",
+        "description": "Official project page for H2E by Jinze Tao and collaborators at Tsinghua University. Explore embodied navigation demos, code, model weights and the paper.",
+        "inLanguage": "en",
+        "image": "https://jinze-tao.github.io/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/assets/agent-student.webp",
+        "mainEntity": {
+          "@type": "ScholarlyArticle",
+          "name": "What Can a VLA Learn from the Agent That Calls It? Task-Level Experience Distillation for Embodied Navigation",
+          "url": "https://arxiv.org/abs/2611.16246",
+          "identifier": "arXiv:2611.16246",
+          "author": [
+            {
+              "@type": "Person",
+              "name": "Jinze Tao",
+              "url": "https://github.com/Jinze-Tao"
+            },
+            {
+              "@type": "Person",
+              "name": "Yuxiao Han"
+            },
+            {
+              "@type": "Person",
+              "name": "Kangkang Dong"
+            },
+            {
+              "@type": "Person",
+              "name": "Yancong Wei"
+            },
+            {
+              "@type": "Person",
+              "name": "Xiaojun Zhu"
+            },
+            {
+              "@type": "Person",
+              "name": "Bokui Chen"
+            },
+            {
+              "@type": "Person",
+              "name": "Houde Liu"
+            }
+          ]
+        },
+        "mentions": {
+          "@type": "SoftwareSourceCode",
+          "name": "H2E (Harness-to-Executor)",
+          "codeRepository": "https://github.com/Jinze-Tao/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It",
+          "programmingLanguage": "Python"
+        }
+      }
+    </script>
     <meta name="theme-color" content="#f8faff" />
     <link rel="icon" href="mark.svg?v=2" />
     <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/agent-student.webp" as="image" />
-    <link rel="stylesheet" href="style.css?v=mentor" />
+    <link rel="stylesheet" href="style.css?v=title" />
     <link rel="stylesheet" href="method.css" />
     <script src="assets/poses.js" defer></script>
     <script src="app.js?v=mentor" defer></script>
@@ -71,7 +133,7 @@
           <a href="#player">Demos</a><a href="#method">Method</a><a href="#results">Results</a
           ><a href="#citation">Citation</a>
         </nav>
-        <a class="source" data-repo href="https://github.com/54Tao/H2E"
+        <a class="source" data-repo href="https://github.com/Jinze-Tao/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It"
           ><svg><use href="#i-git" /></svg> GitHub <svg><use href="#i-arrow" /></svg
         ></a>
       </div>
@@ -86,10 +148,10 @@
                 ><svg><use href="#i-cup" /></svg>Dual SOTA</a
               >
             </div>
-            <h1>What Can a VLA <br />Learn from the<br /><em>Agent That Calls It?</em></h1>
+            <h1>H2E: What Can <br />a VLA Learn from the <br /><em>Agent That Calls It?</em></h1>
             <p class="subtitle">Task-Level Experience Distillation <br />for Embodied Navigation</p>
             <div class="authors">
-              <span>Jinze Tao</span><span>Yuxiao Han</span><span>Kangkang Dong</span
+              <a href="https://github.com/Jinze-Tao">Jinze Tao</a><span>Yuxiao Han</span><span>Kangkang Dong</span
               ><span>Yancong Wei</span><span>Xiaojun Zhu</span><span>Bokui Chen</span
               ><span>Houde Liu</span>
             </div>
@@ -108,13 +170,13 @@
                 rel="noopener"
                 ><svg><use href="#i-paper" /></svg>Paper</a
               >
-              <a class="button" data-repo href="https://github.com/54Tao/H2E"
+              <a class="button" data-repo href="https://github.com/Jinze-Tao/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It"
                 ><svg><use href="#i-git" /></svg>Code</a
               >
               <a
                 class="button"
                 data-model
-                href="https://github.com/54Tao/H2E/releases/download/v1.0.0/H2E-NavGPT3-8B.zip"
+                href="https://github.com/Jinze-Tao/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/releases/download/v1.0.0/H2E-NavGPT3-8B.zip"
                 ><svg><use href="#i-cube" /></svg>Weights</a
               >
             </div>

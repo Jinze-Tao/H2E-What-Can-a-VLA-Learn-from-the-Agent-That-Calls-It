@@ -206,7 +206,7 @@ h3 {
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(47px, 4.78vw, 69px);
+  font-size: clamp(44px, 4.15vw, 60px);
   margin: 23px -30px 17px 0;
   line-height: 1.057;
   position: relative;
@@ -995,7 +995,7 @@ footer p a {
     grid-template-columns: 48% 52%;
   }
   h1 {
-    font-size: 4.9vw;
+    font-size: 4.38vw;
   }
   .authors {
     gap: 3px 12px;
@@ -1203,7 +1203,7 @@ footer p a {
     width: 21px;
   }
   h1 {
-    font-size: clamp(35px, 9.65vw, 51px);
+    font-size: clamp(30px, 9.2vw, 51px);
     margin: 16px 0 12px;
     line-height: 1.06;
   }
