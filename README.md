@@ -1,18 +1,18 @@
 <p align="center"><img src="docs/mark.svg" alt="An agent teacher and its VLA student" width="104"></p>
 
-<h1 align="center">H2E · Harness-to-Executor</h1>
-<p align="center"><strong>What Can a VLA Learn from the Agent That Calls It?</strong><br>
-Task-Level Experience Distillation for Embodied Navigation</p>
+<h1 align="center"><a href="https://jinze-tao.github.io/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/">H2E: What Can a VLA Learn from the Agent That Calls It?</a></h1>
+<p align="center"><strong>Task-Level Experience Distillation for Embodied Navigation</strong><br>
+Harness-to-Executor (H2E)</p>
 
-<p align="center">Jinze Tao · Yuxiao Han · Kangkang Dong · Yancong Wei · Xiaojun Zhu · Bokui Chen · Houde Liu</p>
+<p align="center"><a href="https://github.com/Jinze-Tao">Jinze Tao</a> · Yuxiao Han · Kangkang Dong · Yancong Wei · Xiaojun Zhu · Bokui Chen · Houde Liu</p>
 
 <p align="center"><img src="docs/assets/tsinghua.svg" alt="" width="48"><br>
 <strong>Tsinghua University</strong><br>
 Tsinghua Shenzhen International Graduate School</p>
 
-<p align="center"><a href="https://54tao.github.io/H2E/"><strong>Project page</strong></a>　·　<a href="https://arxiv.org/abs/2611.16246">Paper</a>　·　<a href="https://54tao.github.io/H2E/#player">Interactive demos</a>　·　<a href="https://github.com/54Tao/H2E/releases/download/v1.0.0/H2E-NavGPT3-8B.zip">Model weights</a></p>
+<p align="center"><a href="https://jinze-tao.github.io/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/"><strong>Project page</strong></a>　·　<a href="https://arxiv.org/abs/2611.16246">Paper</a>　·　<a href="https://jinze-tao.github.io/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/#player">Interactive demos</a>　·　<a href="https://github.com/Jinze-Tao/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/releases/download/v1.0.0/H2E-NavGPT3-8B.zip">Model weights</a></p>
 
-<p align="center"><a href="https://54tao.github.io/H2E/#player"><img width="548" src="docs/assets/home.webp" alt="A navigation robot sets out to find a blue armchair. Open the project page for recorded routes."></a></p>
+<p align="center"><a href="https://jinze-tao.github.io/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/#player"><img width="548" src="docs/assets/home.webp" alt="A navigation robot sets out to find a blue armchair. Open the project page for recorded routes."></a></p>
 
 **Cross-benchmark generalization. Two SOTA results.** H2E trains a vision-language-action model on successful sessions of an LLM agent. The VLA learns from both its own moves and the planner’s corrections. It then navigates on its own, with **zero planner tokens**.
 
@@ -21,7 +21,7 @@ Tsinghua Shenzhen International Graduate School</p>
 | REVERIE-CE | 3,189 | 35.0% | 44.9% | **50.6%** |
 | NavRAG-CE | 6,932 | 21.3% | 31.8% | **32.4%** |
 
-H2E teaches a VLA to reach goals, stop on arrival and recover from wrong turns. **H2E transfers all three skills from REVERIE-CE to NavRAG-CE without further training.** It improves success rates over the base VLA in all 11 unseen NavRAG-CE scenes and sets a new state of the art on both benchmarks. [Explore the results](https://54tao.github.io/H2E/#results) for path efficiency, navigation error and the gains on Uni-NaVid.
+H2E teaches a VLA to reach goals, stop on arrival and recover from wrong turns. **H2E transfers all three skills from REVERIE-CE to NavRAG-CE without further training.** It improves success rates over the base VLA in all 11 unseen NavRAG-CE scenes and sets a new state of the art on both benchmarks. [Explore the results](https://jinze-tao.github.io/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/#results) for path efficiency, navigation error and the gains on Uni-NaVid.
 
 In a separate comparison on 100 held-out episodes, a VLA distilled from 63 sessions achieves 57% success versus its teacher’s 53%. Median episode time falls from 423 to 114 seconds, a **3.7× speedup**.
 
@@ -43,7 +43,7 @@ Install [NavGPT-3](https://github.com/metacognitionai/NavGPT-3) and obtain [NavG
 
 ```bash
 python -m pip install -e '.[model]'
-curl -fL -o H2E-NavGPT3-8B.zip https://github.com/54Tao/H2E/releases/download/v1.0.0/H2E-NavGPT3-8B.zip
+curl -fL -o H2E-NavGPT3-8B.zip https://github.com/Jinze-Tao/H2E-What-Can-a-VLA-Learn-from-the-Agent-That-Calls-It/releases/download/v1.0.0/H2E-NavGPT3-8B.zip
 python -m zipfile -e H2E-NavGPT3-8B.zip checkpoints
 export BASE=/path/to/NavGPT3-8B
 export ADAPTER=checkpoints/H2E-NavGPT3-8B
